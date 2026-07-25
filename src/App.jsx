@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -10,10 +10,15 @@ import PatientCare from './pages/PatientCare';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import AppointmentModal from './components/AppointmentModal';
+import ChatBubbleButton from './components/chat/ChatBubbleButton';
+import ChatWidget from './components/chat/ChatWidget';
 
 export default function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedTreatment, setSelectedTreatment] = useState('');
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [hasOpenedChat, setHasOpenedChat] = useState(false);
+  const chatTriggerRef = useRef(null);
 
   const handleOpenBooking = (treatmentSlug = '') => {
     setSelectedTreatment(treatmentSlug);
@@ -74,7 +79,23 @@ export default function App() {
           onClose={handleCloseBooking}
           selectedTreatment={selectedTreatment}
         />
+
+        {/* Floating Chatbot Widget */}
+        <ChatBubbleButton
+          ref={chatTriggerRef}
+          onClick={() => setIsChatOpen(!isChatOpen)}
+          isOpen={isChatOpen}
+          hasOpened={hasOpenedChat}
+          onOpen={() => setHasOpenedChat(true)}
+        />
+        <ChatWidget
+          isOpen={isChatOpen}
+          onClose={() => setIsChatOpen(false)}
+          triggerButtonRef={chatTriggerRef}
+          hasOpened={hasOpenedChat}
+        />
       </div>
     </Router>
   );
 }
+

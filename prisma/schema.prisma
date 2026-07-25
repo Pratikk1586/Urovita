@@ -1,0 +1,29 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model ChatLog {
+  id        String   @id @default(uuid())
+  sessionId String
+  language  String   // "en" | "hi"
+  question  String
+  answer    String
+  inScope   Boolean
+  createdAt DateTime @default(now())
+}
+
+model Appointment {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String
+  treatment String
+  date      String
+  message   String?
+  createdAt DateTime @default(now())
+}
+
