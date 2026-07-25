@@ -2,26 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Globe } from 'lucide-react';
 import { treatmentsData } from '../data/treatments';
+import logo from "../assets/logo.png"
+import mapImage from '../assets/map.png';
+
 
 const FooterLogo = () => (
   <div className="flex items-center gap-2 mb-4">
     <div className="relative w-8 h-8 flex items-center justify-center bg-white rounded-lg p-0.5">
-      <svg viewBox="0 0 64 64" fill="none" className="w-full h-full text-brand-blue">
-        <path
-          d="M24 12C16 12 12 18 12 28C12 38 18 48 26 48C30 48 32 44 32 38C32 32 28 28 26 24C24 20 24 16 28 16C30 16 31 18 32 20"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M40 12C48 12 52 18 52 28C52 38 46 48 38 48C34 48 32 44 32 38C32 32 36 28 38 24C40 20 40 16 36 16C34 16 33 18 32 20"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <img src={logo} alt="Urovita Logo" className="w-full h-full object-contain" />
     </div>
     <div className="flex flex-col">
       <span className="font-bold text-white leading-none tracking-tight text-lg">UROVITA</span>
@@ -29,7 +17,7 @@ const FooterLogo = () => (
         Advanced Urology Care
       </span>
     </div>
-  </div>
+  </div >
 );
 
 export default function Footer({ onBookAppointment }) {
@@ -38,7 +26,7 @@ export default function Footer({ onBookAppointment }) {
   return (
     <footer className="bg-brand-navy text-gray-400 pt-16 pb-8 border-t border-white/5 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-6 mb-7">
           {/* Column 1: Info & Socials */}
           <div className="lg:col-span-1">
             <FooterLogo />
@@ -223,41 +211,26 @@ export default function Footer({ onBookAppointment }) {
             </ul>
 
             {/* Embedded maps thumbnail block */}
-            <a
-              href="https://maps.google.com/?q=Urovita+Hospital+Sakchi+Jamshedpur"
-              target="_blank"
-              rel="noreferrer"
-              className="block relative rounded-xl overflow-hidden border border-white/10 group mt-4 h-24"
-            >
-              {/* Custom SVG mockup map of Sakchi, Jamshedpur */}
-              <svg className="w-full h-full bg-[#E8ECEF]" viewBox="0 0 200 100">
-                <rect width="200" height="100" fill="#E4E9EC" />
-                {/* Rivers/Greens */}
-                <path d="M 0,10 Q 50,40 100,20 T 200,30" fill="none" stroke="#A7D2A9" strokeWidth="12" className="opacity-40" />
-                {/* Grid roads */}
-                <line x1="20" y1="0" x2="20" y2="100" stroke="#FFFFFF" strokeWidth="3" />
-                <line x1="80" y1="0" x2="80" y2="100" stroke="#FFFFFF" strokeWidth="4" />
-                <line x1="140" y1="0" x2="140" y2="100" stroke="#FFFFFF" strokeWidth="3" />
-                <line x1="0" y1="35" x2="200" y2="35" stroke="#FFFFFF" strokeWidth="4" />
-                <line x1="0" y1="75" x2="200" y2="75" stroke="#FFFFFF" strokeWidth="3" />
-                {/* Secondary roads */}
-                <line x1="50" y1="0" x2="120" y2="100" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="3 2" />
-                {/* Red pin in center */}
-                <g transform="translate(80, 35)">
-                  <circle cx="0" cy="0" r="16" fill="#1D5FD6" fillOpacity="0.15" className="animate-ping" />
-                  <path d="M0 -12 C -6 -12, -10 -8, -10 -2 C -10 6, 0 16, 0 16 C 0 16, 10 6, 10 -2 C 10 -8, 6 -12, 0 -12 Z" fill="#EF4444" />
-                  <circle cx="0" cy="-2" r="3.5" fill="#FFFFFF" />
-                </g>
-              </svg>
-              <div className="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/10 transition-colors duration-300 flex items-center justify-center">
-                <span className="bg-brand-navy/80 text-white text-[9px] font-bold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1">
-                  <MapPin className="w-2.5 h-2.5 text-red-500 fill-red-500" />
-                  Open in Maps
-                </span>
-              </div>
-            </a>
           </div>
         </div>
+        <a
+          href="https://maps.google.com/?q=Urovita+Hospital+Sakchi+Jamshedpur"
+          target="_blank"
+          rel="noreferrer"
+          className="block relative rounded-xl overflow-hidden border border-white/10 group h-36">
+          {/* Real map photo of Urovita Hospital, Sakchi, Jamshedpur */}
+          <img
+            src={mapImage}
+            alt="Urovita Hospital Location Map"
+            className="w-full h-full object-cover object-center filter brightness-90 group-hover:brightness-100 transition-all duration-300"
+          />
+          <div className="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition-colors duration-300 flex items-center justify-center">
+            <span className="bg-brand-navy/80 text-white text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1.5 shadow-lg backdrop-blur-sm">
+              <MapPin className="w-3.5 h-3.5 text-red-500 fill-red-500" />
+              Open in Google Maps
+            </span>
+          </div>
+        </a>
 
         {/* Bottom bar */}
         <div className="pt-8 mt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 font-medium">

@@ -25,7 +25,9 @@ import {
 } from 'lucide-react';
 import { SectionEyebrow, Button, Card, IconBadge } from '../components/SharedUI';
 import { treatmentsData } from '../data/treatments';
-import KidneyScene from "../components/KidneyScene";
+import UrinarySystem from "../components/UrinarySystem/UrinarySystem";
+import building from '../assets/hospital-building.png';
+import harprit from '../assets/drharprit.png';
 
 
 // Helper for scroll reveal animation trigger
@@ -270,127 +272,8 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
 
             {/* Middle Column: Glowing Sphere & Human Urinary System */}
             <div className="lg:col-span-4 flex justify-center items-center relative py-12 lg:py-0">
-              {/* Spherical glowing background */}
-              <div className="relative w-80 h-80 sm:w-96 sm:h-96 flex items-center justify-center">
-                {/* Light reflection outer ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-skyTint to-white/40 border border-white/50 shadow-[0_8px_32px_rgba(29,95,214,0.1)] backdrop-blur-[6px] animate-pulse-slow" />
-                {/* Inner radial gradient sphere */}
-                <div className="absolute inset-5 rounded-full bg-gradient-to-br from-brand-blue/15 to-brand-blueDark/5 blur-sm" />
-
-                {/* Stylized Human Urinary System SVG */}
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-56 h-56 sm:w-64 sm:h-64 z-10 drop-shadow-[0_10px_20px_rgba(220,38,38,0.15)]">
-                  <defs>
-                    <linearGradient id="kidneyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#EF4444" />
-                      <stop offset="100%" stopColor="#991B1B" />
-                    </linearGradient>
-                    <linearGradient id="plinthGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.8" />
-                    </linearGradient>
-                    <linearGradient id="ureterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.5" />
-                      <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.2" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Translucent Base Plinth with reflection */}
-                  <ellipse cx="50" cy="88" rx="28" ry="6" fill="url(#plinthGrad)" />
-                  <ellipse cx="50" cy="85" rx="24" ry="4" fill="#60A5FA" fillOpacity="0.6" />
-                  <ellipse cx="50" cy="85" rx="16" ry="2.5" fill="#FFFFFF" fillOpacity="0.7" />
-
-                  {/* Vertically rising light beam from pedestal */}
-                  <path d="M 38 85 L 44 45 L 56 45 L 62 85 Z" fill="url(#ureterGrad)" className="opacity-20" />
-
-                  {/* Left Kidney */}
-                  <path
-                    d="M 32 25 C 28 25, 25 29, 25 35 C 25 41, 28 45, 32 45 C 34 45, 36 43, 37 41 C 38 38, 38 32, 37 29 C 36 27, 34 25, 32 25 Z"
-                    fill="url(#kidneyGrad)"
-                    className="opacity-95"
-                  />
-                  {/* Left Kidney details (cortex line) */}
-                  <path d="M 28 32 C 27 34, 27 37, 29 39" stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" className="opacity-70" />
-
-                  {/* Right Kidney */}
-                  <path
-                    d="M 68 25 C 72 25, 75 29, 75 35 C 75 41, 72 45, 68 45 C 66 45, 64 43, 63 41 C 62 38, 62 32, 63 29 C 64 27, 66 25, 68 25 Z"
-                    fill="url(#kidneyGrad)"
-                    className="opacity-95"
-                  />
-                  {/* Right Kidney details */}
-                  <path d="M 72 32 C 73 34, 73 37, 71 39" stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" className="opacity-70" />
-
-                  {/* Left Ureter */}
-                  <path
-                    d="M 36 38 Q 42 55, 48 70"
-                    stroke="#EF4444"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="opacity-70"
-                  />
-
-                  {/* Right Ureter */}
-                  <path
-                    d="M 64 38 Q 58 55, 52 70"
-                    stroke="#EF4444"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="opacity-70"
-                  />
-
-                  {/* Bladder */}
-                  <path
-                    d="M 44 70 C 44 68, 56 68, 56 70 C 58 74, 56 80, 50 80 C 44 80, 42 74, 44 70 Z"
-                    fill="url(#kidneyGrad)"
-                    className="opacity-90"
-                  />
-
-                  {/* Bladder glow outline */}
-                  <path d="M 46 72 C 48 71, 52 71, 54 72" stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" className="opacity-80" />
-                </svg>
-
-                {/* Floating Orbiting Badges */}
-                {/* 1. Kidney Icon - top-left */}
-                <div className="absolute left-6 top-6 sm:left-4 sm:top-10 z-20 animate-float-slow-1">
-                  <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-brand-blue shadow-md border border-white">
-                    <Activity className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* 2. Shield Icon - top-right */}
-                <div className="absolute right-8 top-10 sm:right-6 sm:top-14 z-20 animate-float-slow-2">
-                  <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-brand-blue shadow-md border border-white">
-                    <Shield className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* 3. Laser/Zap Icon - mid-left */}
-                <div className="absolute left-0 top-1/2 -translate-y-8 z-20 animate-float-slow-3">
-                  <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-brand-blue shadow-md border border-white">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* 4. Person Icon - mid-right */}
-                <div className="absolute right-0 top-1/2 translate-y-6 z-20 animate-float-slow-4">
-                  <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-brand-blue shadow-md border border-white">
-                    <UserCheck className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* 5. Prostate Icon - bottom-left */}
-                <div className="absolute left-10 bottom-6 sm:left-14 sm:bottom-10 z-20 animate-float-slow-5">
-                  <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-brand-blue shadow-md border border-white">
-                    <Heart className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* 6. Endourology Icon - bottom-right */}
-                <div className="absolute right-12 bottom-4 sm:right-16 sm:bottom-8 z-20 animate-float-slow-6">
-                  <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-brand-blue shadow-md border border-white">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                </div>
+              <div className="relative w-80 h-80 sm:w-[440px] sm:h-[440px] flex items-center justify-center">
+                <UrinarySystem />
               </div>
             </div>
 
@@ -417,9 +300,6 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
               ))}
             </div>
           </div>
-        </div>
-        <div className="w-full h-[400px] bg-gray-900">
-          <KidneyScene />
         </div>
 
       </section>
@@ -519,7 +399,7 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
             <div className="lg:col-span-6 reveal">
               <div className="relative rounded-3xl overflow-hidden border border-brand-border shadow-lg aspect-[4/3] sm:aspect-[1.4] lg:aspect-[1.3] group">
                 <img
-                  src="/images/hospital-building.png"
+                  src={building}
                   alt="Urovita Hospital Building, Jagdish Modi Tower, Sakchi, Jamshedpur"
                   className="w-full h-full object-cover transform group-hover:scale-102 transition-transform duration-700"
                 />
@@ -573,8 +453,8 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
                 <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-white shadow-lg bg-white shrink-0 group">
                   {/* Stylized placeholder headshot that looks highly premium */}
                   <img
-                    src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop&crop=face"
-                    alt="Dr. K. P. K. Singh - Lead Consultant Urologist"
+                    src={harprit}
+                    alt="Dr. Harprit Singh - Lead Consultant Urologist"
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -585,17 +465,17 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
               <div className="lg:col-span-4 text-left">
                 <SectionEyebrow>Our Lead Urologist</SectionEyebrow>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-1">
-                  Dr. K. P. K. Singh
+                  Dr. Harprit Singh
                 </h3>
                 <div className="text-brand-blue font-bold text-sm sm:text-base mb-3 leading-snug">
-                  MS, MCh (Urology)
+                  MS General Surgery, DNB Urology
                 </div>
                 <div className="text-xs uppercase font-extrabold text-brand-navy tracking-wider mb-1">
                   Consultant Urologist
                 </div>
                 <div className="text-xs text-brand-textBody font-bold flex items-center gap-1.5">
                   <Award className="w-4 h-4 text-brand-blue" />
-                  19+ Years of Expert Experience
+                  30+ Years of Experience
                 </div>
               </div>
 
@@ -606,7 +486,7 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
                     About the Doctor
                   </div>
                   <p className="text-xs sm:text-sm text-brand-textBody leading-relaxed mb-6 font-medium">
-                    Dr. K. P. K. Singh is a highly experienced urologist in Jamshedpur with expertise in advanced endourology, HoLEP laser surgery for prostate, RIRS, laparoscopic cancer surgeries, and male infertility management.
+                    Dr. Harprit Singh is a trusted Urologist in Sakchi, Jamshedpur. He has been practicing Urology and Andrology for 30 years. He studied and completed MS General Surgery, DNB( Urology) . You can consult Dr. Harprit Singh at Urovita Hospital, Sakchi, Jamshedpur.
                   </p>
 
                   <Link to="/about#doctor">

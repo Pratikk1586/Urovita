@@ -2,29 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Calendar, ChevronDown } from 'lucide-react';
 import { treatmentsData } from '../data/treatments';
+import logo from '../assets/logo.png';
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-2 group">
-    <div className="relative w-9 h-9 flex items-center justify-center">
+    <div className="relative w-50 h-9 flex items-center justify-center">
       {/* Overlapping kidney-bean/infinity shape in blue */}
-      <svg viewBox="0 0 64 64" fill="none" className="w-full h-full text-brand-blue group-hover:scale-105 transition-transform duration-300">
-        <path
-          d="M24 12C16 12 12 18 12 28C12 38 18 48 26 48C30 48 32 44 32 38C32 32 28 28 26 24C24 20 24 16 28 16C30 16 31 18 32 20"
-          stroke="currentColor"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="opacity-95"
-        />
-        <path
-          d="M40 12C48 12 52 18 52 28C52 38 46 48 38 48C34 48 32 44 32 38C32 32 36 28 38 24C40 20 40 16 36 16C34 16 33 18 32 20"
-          stroke="currentColor"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="opacity-80"
-        />
-      </svg>
+      <img src={logo} alt="Logo" className="h-16 w-17" />
     </div>
     <div className="flex flex-col">
       <span className="font-bold text-brand-navy leading-none tracking-tight text-xl font-sans">UROVITA</span>
@@ -81,11 +65,10 @@ export default function Header({ onBookAppointment }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-brand-border py-3'
-            : 'bg-white py-4 border-b border-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-brand-border py-3'
+          : 'bg-white py-4 border-b border-transparent'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
@@ -104,11 +87,10 @@ export default function Header({ onBookAppointment }) {
                       onMouseLeave={() => setIsDropdownOpen(false)}
                     >
                       <button
-                        className={`flex items-center gap-1 font-semibold text-sm transition-colors duration-200 py-2 ${
-                          isActive(link.path)
-                            ? 'text-brand-blue'
-                            : 'text-brand-navy hover:text-brand-blue'
-                        }`}
+                        className={`flex items-center gap-1 font-semibold text-sm transition-colors duration-200 py-2 ${isActive(link.path)
+                          ? 'text-brand-blue'
+                          : 'text-brand-navy hover:text-brand-blue'
+                          }`}
                       >
                         {link.name}
                         <ChevronDown className="w-4 h-4" />
@@ -150,11 +132,10 @@ export default function Header({ onBookAppointment }) {
                   <Link
                     key={link.name}
                     to={link.path}
-                    className={`font-semibold text-sm transition-colors duration-200 ${
-                      isActive(link.path)
-                        ? 'text-brand-blue'
-                        : 'text-brand-navy hover:text-brand-blue'
-                    }`}
+                    className={`font-semibold text-sm transition-colors duration-200 ${isActive(link.path)
+                      ? 'text-brand-blue'
+                      : 'text-brand-navy hover:text-brand-blue'
+                      }`}
                   >
                     {link.name}
                   </Link>
@@ -222,11 +203,10 @@ export default function Header({ onBookAppointment }) {
                             key={t.slug}
                             to={`/treatments/${t.slug}`}
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className={`block py-1 text-sm font-medium transition-colors ${
-                              location.pathname === `/treatments/${t.slug}`
-                                ? 'text-brand-blue'
-                                : 'text-brand-navy/80 hover:text-brand-blue'
-                            }`}
+                            className={`block py-1 text-sm font-medium transition-colors ${location.pathname === `/treatments/${t.slug}`
+                              ? 'text-brand-blue'
+                              : 'text-brand-navy/80 hover:text-brand-blue'
+                              }`}
                           >
                             {t.title}
                           </Link>
@@ -248,11 +228,10 @@ export default function Header({ onBookAppointment }) {
                     key={link.name}
                     to={link.path}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block py-2 text-base font-semibold transition-colors ${
-                      isActive(link.path)
-                        ? 'text-brand-blue'
-                        : 'text-brand-navy hover:text-brand-blue'
-                    }`}
+                    className={`block py-2 text-base font-semibold transition-colors ${isActive(link.path)
+                      ? 'text-brand-blue'
+                      : 'text-brand-navy hover:text-brand-blue'
+                      }`}
                   >
                     {link.name}
                   </Link>

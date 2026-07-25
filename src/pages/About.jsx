@@ -1,6 +1,8 @@
 import React from 'react';
 import { Award, Shield, Users, Heart, CheckCircle2, ChevronRight } from 'lucide-react';
 import { SectionEyebrow, Card, IconBadge } from '../components/SharedUI';
+import harprit from '../assets/drharprit.png';
+import building from '../assets/hospital-building.png';
 
 export default function About() {
   const milestones = [
@@ -13,29 +15,29 @@ export default function About() {
 
   const team = [
     {
-      name: "Dr. K. P. K. Singh",
-      role: "Lead Consultant Urologist",
-      credentials: "MS, MCh (Urology)",
-      exp: "19+ Years Experience",
-      image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop&crop=face",
-      bio: "Super-specialist in endourology, HoLEP laser surgery for prostate, and minimally invasive kidney stone management."
+      name: "Dr. Harprit Singh",
+      role: "Urologist",
+      credentials: "MS General Surgery, DNB Urology",
+      exp: "30+ Years Experience",
+      image: harprit,
+      bio: "Dr. Harprit Singh is a trusted Urologist in Sakchi, Jamshedpur. He has been practicing Urology and Andrology for 30 years. He studied and completed MS General Surgery, DNB( Urology) . You can consult Dr. Harprit Singh at Urovita Hospital, Sakchi, Jamshedpur."
     },
-    {
-      name: "Dr. Ananya Ray",
-      role: "Consultant Nephrologist & Renal Specialist",
-      credentials: "MD, DM (Nephrology)",
-      exp: "12+ Years Experience",
-      image: "https://images.unsplash.com/photo-1594824813573-246434de83fb?w=400&h=400&fit=crop&crop=face",
-      bio: "Expertise in clinical nephrology, dialysis management, renal hypertension, and preventive kidney care."
-    },
-    {
-      name: "Dr. Vikram Aditya",
-      role: "Senior Consultant Urologist",
-      credentials: "MS, DNB (Urology)",
-      exp: "15+ Years Experience",
-      image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face",
-      bio: "Specialises in uro-oncology, laparoscopic urology, reconstructive urology, and pediatric urological surgeries."
-    }
+    // {
+    //   name: "Dr. Ananya Ray",
+    //   role: "Consultant Nephrologist & Renal Specialist",
+    //   credentials: "MD, DM (Nephrology)",
+    //   exp: "12+ Years Experience",
+    //   image: "https://images.unsplash.com/photo-1594824813573-246434de83fb?w=400&h=400&fit=crop&crop=face",
+    //   bio: "Expertise in clinical nephrology, dialysis management, renal hypertension, and preventive kidney care."
+    // },
+    // {
+    //   name: "Dr. Vikram Aditya",
+    //   role: "Senior Consultant Urologist",
+    //   credentials: "MS, DNB (Urology)",
+    //   exp: "15+ Years Experience",
+    //   image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face",
+    //   bio: "Specialises in uro-oncology, laparoscopic urology, reconstructive urology, and pediatric urological surgeries."
+    // }
   ];
 
   return (
@@ -45,7 +47,7 @@ export default function About() {
         {/* Exact Building Image used larger, hero-style */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/hospital-building.png"
+            src={building}
             alt="Urovita Hospital Building"
             className="w-full h-full object-cover"
           />

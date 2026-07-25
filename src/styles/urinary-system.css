@@ -1,0 +1,57 @@
+/* Glassmorphism Outer Ring & Radial Glow */
+.glass-ring-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle grain noise texture layer for premium luxury look */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Light beams or rays effect */
+.light-ray {
+  transform-origin: 250px 0px;
+  mix-blend-mode: screen;
+}
+
+/* Flowing urine animation inside the ureters using dash arrays */
+.ureter-flow {
+  stroke-dasharray: 8 16;
+  animation: flow-animation 3s linear infinite;
+}
+
+@keyframes flow-animation {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Ripple effect styles */
+.water-ripple-circle {
+  transform-origin: center;
+}
+
+/* Glowing organ highlights */
+.glow-highlight {
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Slow spin for floating decorative elements */
+.slow-spin {
+  animation: spin-slow 25s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
