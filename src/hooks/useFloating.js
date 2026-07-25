@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { FLOAT_DURATION, FLOAT_Y_SWAY } from "../lib/constants";
 
-export function useFloating(delay: number = 0, customSwayY: number = FLOAT_Y_SWAY) {
+export function useFloating(delay = 0, customSwayY = FLOAT_Y_SWAY) {
   return useMemo(() => {
     return {
       animate: {
@@ -10,9 +10,9 @@ export function useFloating(delay: number = 0, customSwayY: number = FLOAT_Y_SWA
       },
       transition: {
         duration: FLOAT_DURATION,
-        ease: "easeInOut" as const,
+        ease: "easeInOut",
         repeat: Infinity,
-        repeatType: "mirror" as const,
+        repeatType: "mirror",
         delay,
       }
     };

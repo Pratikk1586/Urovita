@@ -13,11 +13,10 @@ import { FloatingParticles } from "./FloatingParticles";
 import { MedicalIcons } from "./MedicalIcons";
 import { useMouseParallax } from "../../hooks/useMouseParallax";
 import { useFloating } from "../../hooks/useFloating";
-import { OrganType } from "../../types/urinary-system";
 import "../../styles/urinary-system.css";
 
 export default function UrinarySystem() {
-  const [hoveredOrgan, setHoveredOrgan] = useState<OrganType>(null);
+  const [hoveredOrgan, setHoveredOrgan] = useState(null);
   
   // Parallax tilt from mouse tracking
   const { rotateX, rotateY, translateX, translateY } = useMouseParallax();
@@ -26,7 +25,7 @@ export default function UrinarySystem() {
   const floatAnim = useFloating(0, 4);
 
   // Informative texts for hovered organs to elevate UX interactive premium feel
-  const getOrganDetails = (organ: OrganType) => {
+  const getOrganDetails = (organ) => {
     switch (organ) {
       case "kidney-left":
         return {

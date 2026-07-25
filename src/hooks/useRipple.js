@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { RIPPLE_INTERVAL } from "../lib/constants";
 
-export function useRipple(delay: number) {
+export function useRipple(delay) {
   return useMemo(() => {
     return {
       initial: { scale: 0.1, opacity: 0 },
@@ -11,7 +11,7 @@ export function useRipple(delay: number) {
       },
       transition: {
         duration: (RIPPLE_INTERVAL * 3) / 1000, // 7.5s total animation life
-        ease: "easeOut" as const,
+        ease: "easeOut",
         repeat: Infinity,
         delay,
       }

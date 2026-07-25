@@ -1,9 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ORGAN_PATHS } from "../../lib/constants";
-import { OrganProps } from "../../types/urinary-system";
 
-export function Bladder({ hoveredOrgan, setHoveredOrgan, onClick }: OrganProps) {
+export function Bladder({ hoveredOrgan, setHoveredOrgan, onClick }) {
   const isHovered = hoveredOrgan === "bladder";
 
   return (

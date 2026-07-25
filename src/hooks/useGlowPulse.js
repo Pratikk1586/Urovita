@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { GLOW_DURATION } from "../lib/constants";
 
-export function useGlowPulse(delay: number = 0) {
+export function useGlowPulse(delay = 0) {
   return useMemo(() => {
     return {
       animate: {
@@ -10,9 +10,9 @@ export function useGlowPulse(delay: number = 0) {
       },
       transition: {
         duration: GLOW_DURATION,
-        ease: "easeInOut" as const,
+        ease: "easeInOut",
         repeat: Infinity,
-        repeatType: "mirror" as const,
+        repeatType: "mirror",
         delay,
       }
     };

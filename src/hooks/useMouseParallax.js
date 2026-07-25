@@ -21,7 +21,7 @@ export function useMouseParallax() {
   const translateY = useTransform(smoothY, [-1, 1], [-12, 12]);
 
   useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
+    const handleMouseMove = (event) => {
       const { innerWidth, innerHeight } = window;
       
       // Calculate cursor position relative to the center of the screen (-1 to 1)

@@ -1,15 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-interface BadgeProps {
-  cx: number;
-  cy: number;
-  delay: number;
-  duration: number;
-  children: React.ReactNode;
-}
-
-function FloatingBadge({ cx, cy, delay, duration, children }: BadgeProps) {
+function FloatingBadge({ cx, cy, delay, duration, children }) {
   return (
     <motion.g
       style={{ transformOrigin: `${cx}px ${cy}px` }}
@@ -85,7 +77,7 @@ export function MedicalIcons() {
         />
       </FloatingBadge>
 
-      {/* 3. Laser/Zap Icon - Mid Left */}
+      {/* 3. Zap Icon - Mid Left */}
       <FloatingBadge cx={25} cy={235} delay={0.6} duration={6.5}>
         <polygon
           points="11,1 2,11 10,11 9,19 18,9 10,9 11,1"
