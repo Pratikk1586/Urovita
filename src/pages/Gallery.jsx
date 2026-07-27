@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, ZoomIn, Eye } from 'lucide-react';
+import { useState } from 'react';
+import { X, ZoomIn } from 'lucide-react';
 import { SectionEyebrow } from '../components/SharedUI';
 
 export default function Gallery() {

@@ -1,9 +1,4 @@
-import { getKnowledgeBase, KnowledgeChunk } from './knowledge-source';
-
-export interface RetrievalResult {
-  inScope: boolean;
-  chunks: KnowledgeChunk[];
-}
+import { getKnowledgeBase } from './knowledge-source';
 
 const STOP_WORDS = new Set([
   'what', 'how', 'is', 'are', 'the', 'to', 'for', 'in', 'of', 'do', 'you', 'your', 'about', 'and', 'or', 'me', 'please',
@@ -11,17 +6,18 @@ const STOP_WORDS = new Set([
   'who', 'where', 'when', 'which', 'whom', 'whose', 'why', 'can', 'could', 'would', 'should', 'will', 'shall'
 ]);
 
-function normalizeText(text: string): string {
+function normalizeText(text) {
+  const regex = new RegExp('[.,/#!$%^&*;:{}=\\-_`~()?\\u200b]', 'g');
   return text
     .toLowerCase()
-    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?\u200b]/g, '')
+    .replace(regex, '')
     .trim();
 }
 
 /**
  * Deterministic Lexical Matching Pass
  */
-function lexicalSearch(question: string, chunks: KnowledgeChunk[]): { chunk: KnowledgeChunk; score: number }[] {
+function lexicalSearch(question, chunks) {
   const queryWords = normalizeText(question)
     .split(/\s+/)
     .filter(word => word.length > 1 && !STOP_WORDS.has(word));
@@ -73,18 +69,15 @@ function lexicalSearch(question: string, chunks: KnowledgeChunk[]): { chunk: Kno
  * Semantic Pass using Anthropic tool call for classification
  */
 async function semanticClassification(
-  question: string,
-  chunks: KnowledgeChunk[]
-): Promise<{ inScope: boolean; relevantChunkIds: string[] } | null> {
+  question,
+  _chunks
+) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     console.warn("ANTHROPIC_API_KEY is not defined. Skipping semantic classification pass.");
     return null;
   }
 
-  const chunkListText = chunks
-    .map(c => `ID: "${c.id}" | Topic: "${c.topic}" | Title: "${c.title}"`)
-    .join('\n');
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -136,9 +129,9 @@ If the question is unrelated, medical questions about other hospitals, personal 
     }
 
     const data = await response.json();
-    const toolCall = data.content?.find((c: any) => c.type === 'tool_use');
+    const toolCall = data.content?.find((c) => c.type === 'tool_use');
     if (toolCall && toolCall.name === 'classify_question') {
-      return toolCall.input as { inScope: boolean; relevantChunkIds: string[] };
+      return toolCall.input;
     }
 
     return null;
@@ -148,7 +141,7 @@ If the question is unrelated, medical questions about other hospitals, personal 
   }
 }
 
-export async function retrieveRelevantKnowledge(question: string): Promise<RetrievalResult> {
+export async function retrieveRelevantKnowledge(question) {
   const chunks = getKnowledgeBase();
 
   // 1. Run Lexical search
@@ -161,7 +154,7 @@ export async function retrieveRelevantKnowledge(question: string): Promise<Retri
     // If semantic classification determined inScope = true
     if (semanticResult.inScope && semanticResult.relevantChunkIds.length > 0) {
       // Map IDs back to chunks
-      const matchedChunksMap = new Map<string, KnowledgeChunk>();
+      const matchedChunksMap = new Map();
       
       semanticResult.relevantChunkIds.forEach(id => {
         const found = chunks.find(c => c.id === id);

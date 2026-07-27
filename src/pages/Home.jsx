@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Calendar,
@@ -50,7 +50,7 @@ const useScrollReveal = () => {
   }, []);
 };
 
-export default function Home({ onBookAppointment, onSelectTreatment }) {
+export default function Home({ onBookAppointment, _onSelectTreatment }) {
   useScrollReveal();
 
   // Testimonials Carousel Logic
@@ -81,9 +81,9 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const testimonialTimer = useRef(null);
 
-  const nextTestimonial = () => {
+  const nextTestimonial = useCallback(() => {
     setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
+  }, [testimonials.length]);
 
   const prevTestimonial = () => {
     setActiveTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
@@ -94,7 +94,7 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
     return () => {
       if (testimonialTimer.current) clearInterval(testimonialTimer.current);
     };
-  }, []);
+  }, [nextTestimonial]);
 
   const handleTestimonialMouseEnter = () => {
     if (testimonialTimer.current) clearInterval(testimonialTimer.current);
@@ -335,7 +335,7 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
       </section>
 
       {/* 3.3 COMPREHENSIVE UROLOGY CARE (SERVICES GRID) */}
-      <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto text-center reveal">
           <SectionEyebrow>Our Services</SectionEyebrow>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-16">
@@ -389,7 +389,7 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
             </Link>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 3.4 ABOUT UROVITA HOSPITAL */}
       <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-brand-skyTint/20 border-y border-brand-border">
@@ -503,56 +503,9 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
       </section>
 
       {/* 3.6 ADVANCED TECHNOLOGY BAND (DARK SECTION) */}
-      <section className="py-20 bg-brand-navy text-white relative overflow-hidden px-4 sm:px-6 lg:px-8">
-        {/* Subtle low opacity abstract mesh pattern */}
-        <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
-        <div className="absolute top-1/2 left-1/4 w-96 h-96 rounded-full bg-brand-blue/10 blur-3xl" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left column */}
-            <div className="lg:col-span-5 text-left reveal">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-                Advanced Technology For Better Outcomes
-              </h2>
-              <p className="text-gray-400 text-sm sm:text-base mb-8 max-w-md font-medium leading-relaxed">
-                We use the latest technology and minimally invasive techniques to ensure precise diagnosis, minimal pain, and faster recovery.
-              </p>
-
-              <Link to="/facilities">
-                <Button variant="filled" className="bg-brand-blue hover:bg-brand-blueDark text-white px-8 py-3.5 border-none">
-                  Explore Technology
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            </div>
-
-            {/* Right column: 4-across row */}
-            <div className="lg:col-span-7 grid grid-cols-2 gap-6 reveal">
-              {[
-                { title: "RIRS & Flexible Ureteroscopy", desc: "No cut kidney stone dusting with laser" },
-                { title: "Holmium Laser (HoLEP)", desc: "Enucleation of prostate with near-zero bleeding" },
-                { title: "Laparoscopy & Oncology", desc: "Keyhole surgeries for kidney & bladder tumors" },
-                { title: "24x7 ICU & Monitoring", desc: "High-dependency advanced life support systems" }
-              ].map((tech, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-5 hover:bg-white/10 transition-colors duration-300 flex flex-col text-left"
-                >
-                  <div className="w-10 h-10 rounded-full bg-brand-blue/20 text-brand-blue flex items-center justify-center shrink-0 mb-4 border border-brand-blue/30 shadow-md">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-white font-bold text-sm mb-1.5 leading-snug">{tech.title}</h4>
-                  <p className="text-gray-400 text-[11px] leading-relaxed font-medium">{tech.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 3.7 WHY CHOOSE UROVITA */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-brand-border">
+      {/* <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto text-center reveal">
           <SectionEyebrow>Why Choose Urovita?</SectionEyebrow>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-16">
@@ -579,7 +532,7 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 3.8 TESTIMONIALS / GALLERY / FAQS (3-COLUMN SECTION) */}
       <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-brand-skyTint/10">
@@ -745,11 +698,11 @@ export default function Home({ onBookAppointment, onSelectTreatment }) {
                 </p>
 
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918235045749"
                   className="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white font-bold py-3.5 px-6 rounded-full border border-white/20 transition-all duration-300 shadow-md transform hover:-translate-y-0.5"
                 >
                   <Phone className="w-5 h-5 text-white" />
-                  <span>Call Us: +91 98765 43210</span>
+                  <span>Call Us: +91 82350 45749</span>
                 </a>
               </div>
 

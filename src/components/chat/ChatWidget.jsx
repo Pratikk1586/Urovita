@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, X, Phone, MessageSquare, RotateCcw, Home, Calendar } from 'lucide-react';
+import { Send, X, Phone, MessageSquare, RotateCcw, Calendar } from 'lucide-react';
 import { i18n } from '../../lib/chatbot/i18n';
 import { isBookingIntent } from '../../lib/chatbot/intent';
 import { Button } from '../SharedUI';
@@ -38,19 +38,15 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
 
   const t = i18n[language];
 
-  // Initialize messages on opening the widget
-  useEffect(() => {
-    if (isOpen && isLanguageChosen && messages.length === 0) {
-      setMessages([
-        {
-          id: 'greeting',
-          role: 'assistant',
-          content: t.greeting,
-          timestamp: new Date()
-        }
-      ]);
-    }
-  }, [isOpen, isLanguageChosen, messages.length, t.greeting]);
+  const handleResetStates = () => {
+    setBookingStep('idle');
+    setBookingName('');
+    setBookingPhone('');
+    setBookingTreatment('');
+    setBookingDate('');
+    setTempDate('');
+    setInputVal('');
+  };
 
   // Scroll to bottom on new messages
   useEffect(() => {
@@ -60,9 +56,12 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
   // Reset language choice if widget is closed (per requirements)
   useEffect(() => {
     if (!isOpen) {
-      setIsLanguageChosen(false);
-      setMessages([]);
-      handleResetStates();
+      const timer = setTimeout(() => {
+        setIsLanguageChosen(false);
+        setMessages([]);
+        handleResetStates();
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
@@ -87,16 +86,6 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
     }
   }, [isOpen, isLanguageChosen, bookingStep]);
 
-  const handleResetStates = () => {
-    setBookingStep('idle');
-    setBookingName('');
-    setBookingPhone('');
-    setBookingTreatment('');
-    setBookingDate('');
-    setTempDate('');
-    setInputVal('');
-  };
-
   const handleStartOver = () => {
     handleResetStates();
     setMessages([
@@ -112,6 +101,14 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
   const handleLanguageChoice = (lang) => {
     setLanguage(lang);
     setIsLanguageChosen(true);
+    setMessages([
+      {
+        id: 'greeting',
+        role: 'assistant',
+        content: i18n[lang].greeting,
+        timestamp: new Date()
+      }
+    ]);
   };
 
   // Helper for tomorrows date for validation minimum
@@ -321,7 +318,7 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
       addAssistantMessage(data.reply, data.showContactActions);
     } catch (err) {
       console.error('ChatWidget error fetching API:', err);
-      const hospitalPhone = "+91 98765 43210";
+      const hospitalPhone = "+91 82350 45749";
       const fallbackText = language === 'hi'
         ? `मैं यह जानकारी Urovita की वेबसाइट के डेटा से नहीं दे पा रहा हूं। इसके लिए कृपया ${hospitalPhone} पर कॉल करें या हमें WhatsApp पर मैसेज करें, हमारी टीम आपकी सीधे मदद करेगी।`
         : `I'm not able to answer that from Urovita's website information. For anything beyond this, please call us at ${hospitalPhone} or message us on WhatsApp, and our team will help you directly.`;
@@ -455,7 +452,7 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
                             <div className="flex gap-2 mt-1 w-full justify-start animate-fade-in">
                               <Button
                                 variant="filled"
-                                onClick={() => window.open('tel:+919876543210', '_self')}
+                                onClick={() => window.open('tel:+918235045749', '_self')}
                                 className="py-2.5 px-4 text-xs font-bold bg-brand-blue text-white shadow-none hover:shadow-sm"
                               >
                                 <Phone className="w-3.5 h-3.5" />
@@ -463,7 +460,7 @@ export default function ChatWidget({ isOpen, onClose, triggerButtonRef }) {
                               </Button>
                               <Button
                                 variant="outline"
-                                onClick={() => window.open('https://wa.me/919876543210', '_blank')}
+                                onClick={() => window.open('https://wa.me/918235045749', '_blank')}
                                 className="py-2.5 px-4 text-xs font-bold border-brand-blue text-brand-blue"
                               >
                                 <WhatsAppIcon className="w-3.5 h-3.5 fill-brand-blue" />

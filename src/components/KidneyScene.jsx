@@ -11,7 +11,7 @@ class WebGLErrorBoundary extends React.Component {
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(_error) {
     return { hasError: true };
   }
 
@@ -191,18 +191,24 @@ function FloatingParticles() {
   const meshRef = useRef();
 
   const [positions, speeds] = useMemo(() => {
+    let currentSeed = 1;
+    const random = () => {
+      const x = Math.sin(currentSeed++) * 10000;
+      return x - Math.floor(x);
+    };
+
     const pos = new Float32Array(count * 3);
     const speed = new Float32Array(count);
     
     for (let i = 0; i < count; i++) {
       // Cylindrical coordinates
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 0.3 + Math.random() * 1.1;
+      const angle = random() * Math.PI * 2;
+      const radius = 0.3 + random() * 1.1;
       pos[i * 3] = Math.cos(angle) * radius;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 2.2;
+      pos[i * 3 + 1] = (random() - 0.5) * 2.2;
       pos[i * 3 + 2] = Math.sin(angle) * radius;
       
-      speed[i] = 0.2 + Math.random() * 0.5;
+      speed[i] = 0.2 + random() * 0.5;
     }
     
     return [pos, speed];

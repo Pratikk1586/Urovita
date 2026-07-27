@@ -161,8 +161,8 @@ export default function PatientCare({ onBookAppointment }) {
             <Shield className="w-5 h-5 text-brand-blue shrink-0" />
             <span>
               For insurance pre-authorizations, please visit our Cashless Helpdesk or contact us on{' '}
-              <a href="tel:+919876543210" className="text-brand-blue font-bold hover:underline">
-                +91 98765 43210
+              <a href="tel:+918235045749" className="text-brand-blue font-bold hover:underline">
+                +91 82350 45749
               </a>.
             </span>
           </div>

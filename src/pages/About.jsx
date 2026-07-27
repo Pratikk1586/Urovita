@@ -1,6 +1,5 @@
-import React from 'react';
-import { Award, Shield, Users, Heart, CheckCircle2, ChevronRight } from 'lucide-react';
-import { SectionEyebrow, Card, IconBadge } from '../components/SharedUI';
+import { Award, Shield } from 'lucide-react';
+import { SectionEyebrow, Card } from '../components/SharedUI';
 import harprit from '../assets/drharprit.png';
 import building from '../assets/hospital-building.png';
 

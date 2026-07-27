@@ -192,8 +192,8 @@ export default function Footer({ onBookAppointment }) {
               </li>
               <li className="flex items-center gap-2.5 font-medium">
                 <Phone className="w-4 h-4 text-brand-blue shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-white transition-colors">
-                  +91 98765 43210
+                <a href="tel:+918235045749" className="hover:text-white transition-colors">
+                  +91 82350 45749
                 </a>
               </li>
               <li className="flex items-center gap-2.5 font-medium">

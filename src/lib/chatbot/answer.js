@@ -1,11 +1,9 @@
-import { KnowledgeChunk } from './knowledge-source';
-
 export async function generateAnswer(
-  question: string,
-  chunks: KnowledgeChunk[],
-  language: 'en' | 'hi',
-  history: { role: 'user' | 'assistant'; content: string }[]
-): Promise<string> {
+  question,
+  chunks,
+  language,
+  history
+) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     throw new Error("ANTHROPIC_API_KEY is not defined. Cannot generate answer.");
@@ -36,7 +34,7 @@ Rules:
   const conversationMessages = history
     .slice(-6)
     .map((msg) => ({
-      role: msg.role === 'assistant' ? 'assistant' as const : 'user' as const,
+      role: msg.role === 'assistant' ? 'assistant' : 'user',
       content: msg.content
     }));
 
@@ -69,7 +67,7 @@ Rules:
     }
 
     const data = await response.json();
-    const reply = data.content?.find((c: any) => c.type === 'text')?.text || '';
+    const reply = data.content?.find((c) => c.type === 'text')?.text || '';
     return reply.trim();
   } catch (err) {
     console.error("Failed to generate answer from Anthropic API:", err);

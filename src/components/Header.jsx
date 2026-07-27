@@ -39,10 +39,13 @@ export default function Header({ onBookAppointment }) {
 
   // Close menus on path changes
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-    setIsDropdownOpen(false);
+    const timer = setTimeout(() => {
+      setIsMobileMenuOpen(false);
+      setIsDropdownOpen(false);
+    }, 0);
     // Scroll to top on navigation
     window.scrollTo({ top: 0, behavior: 'instant' });
+    return () => clearTimeout(timer);
   }, [location.pathname]);
 
   const navLinks = [

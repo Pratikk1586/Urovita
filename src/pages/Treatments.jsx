@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   Zap,
@@ -71,10 +71,10 @@ const TreatmentDetail = ({ slug, onBookAppointment }) => {
 
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 text-left">
-          
+
           {/* Main Info */}
           <div className="lg:col-span-8 space-y-12">
-            
+
             {/* Overview */}
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-brand-navy mb-4 border-b border-brand-border pb-3">
@@ -175,9 +175,9 @@ const TreatmentDetail = ({ slug, onBookAppointment }) => {
               <div className="absolute top-0 right-0 w-32 h-32 bg-brand-blue/10 rounded-full blur-2xl" />
               <h3 className="font-extrabold text-lg sm:text-xl text-white mb-3 relative z-10 leading-snug">Need Consultation?</h3>
               <p className="text-xs text-gray-300 mb-6 relative z-10 leading-relaxed font-medium">
-                Schedule a consultation with our chief urologist Dr. K. P. K. Singh for advanced diagnostics and treatment.
+                Schedule a consultation with our chief urologist Dr. Harprit Singh for advanced diagnostics and treatment.
               </p>
-              
+
               <Button
                 variant="filled"
                 onClick={() => onBookAppointment(treatment.slug)}
@@ -254,11 +254,11 @@ export default function Treatments({ onBookAppointment }) {
               <IconBadge size="md" className="mb-6">
                 {iconMap[t.iconName] || <Zap className="w-6 h-6 text-brand-blue" />}
               </IconBadge>
-              
+
               <h3 className="text-brand-navy font-bold text-lg mb-3 tracking-tight group-hover:text-brand-blue transition-colors">
                 {t.title}
               </h3>
-              
+
               <p className="text-brand-textBody text-sm leading-relaxed mb-8 flex-grow">
                 {t.description}
               </p>

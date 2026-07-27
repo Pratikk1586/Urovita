@@ -1,4 +1,3 @@
-import { Zap, Shield, Activity, Award, CheckCircle, HelpCircle } from 'lucide-react';
 
 export const treatmentsData = [
   {

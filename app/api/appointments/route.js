@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { AppointmentInput } from '../../../src/lib/validation';
 
-export async function POST(req: Request) {
-  let body: any;
+export async function POST(req) {
+  let body;
   try {
     body = await req.json();
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 

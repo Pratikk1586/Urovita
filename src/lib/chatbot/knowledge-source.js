@@ -21,11 +21,11 @@
  * 
  * 3. File Source: src/pages/Facilities.jsx
  *    - Infrastructure: Modular operation theatre (laminar airflow), ICU & HDU Units (ventilators, monitoring), Holmium Laser, pathology lab, premium patient rooms
- *    - Emergency services: 24x7 emergency urology care, emergency hotline (+91 98765 43210)
+ *    - Emergency services: 24x7 emergency urology care, emergency hotline (+91 82350 45749)
  * 
  * 4. File Source: src/pages/Contact.jsx
  *    - Hospital Address: Near Dhatkidih Market, Sakchi, Jamshedpur, Jharkhand - 831001
- *    - Phone Contacts: Call & WhatsApp: +91 98765 43210 (Inquiry and Emergency hotline)
+ *    - Phone Contacts: Call & WhatsApp: +91 82350 45749 (Inquiry and Emergency hotline)
  *    - Email Support: info@urovita.in, Website: www.urovita.in
  * 
  * 5. File Source: src/pages/PatientCare.jsx
@@ -39,26 +39,19 @@
  * 6. File Source: src/pages/Home.jsx
  *    - Testimonials: Rajesh Kumar (kidney stone laser), Sanjay Sharma (father HoLEP), Amit Sen (transparent pricing, caring staff)
  *    - FAQs: Kidney stone symptoms, laser surgery safety (HoLEP/RIRS), recovery times, emergency care availability
+ * 
  */
 
 import { treatmentsData } from '../data/treatments';
 
-export interface KnowledgeChunk {
-  id: string;
-  topic: "treatment" | "doctor" | "faq" | "hospital-info" | "technology" | "trust" | "stats";
-  title: string;
-  content: string;
-  keywords: string[];
-}
+let cachedKnowledgeBase = null;
 
-let cachedKnowledgeBase: KnowledgeChunk[] | null = null;
-
-export function getKnowledgeBase(): KnowledgeChunk[] {
+export function getKnowledgeBase() {
   if (cachedKnowledgeBase) {
     return cachedKnowledgeBase;
   }
 
-  const chunks: KnowledgeChunk[] = [];
+  const chunks = [];
 
   // 1. Add Treatments (from src/data/treatments.js)
   treatmentsData.forEach((t) => {
@@ -121,7 +114,7 @@ export function getKnowledgeBase(): KnowledgeChunk[] {
     id: "hospital-general-info",
     topic: "hospital-info",
     title: "Urovita Hospital Details, Address & Timings",
-    content: "Urovita Hospital is Jamshedpur's premier dedicated urology care center located at: New No. 23, Old No. 11, Near Dhatkidih Market, Sakchi, Jamshedpur, Jharkhand - 831001. Admission inquiry and general phone call/WhatsApp: +91 98765 43210. Emergency Hotline: +91 98765 43210. Email support: info@urovita.in. Website: www.urovita.in. The hospital operates 24x7 for emergencies and critical care.",
+    content: "Urovita Hospital is Jamshedpur's premier dedicated urology care center located at: New No. 23, Old No. 11, Near Dhatkidih Market, Sakchi, Jamshedpur, Jharkhand - 831001. Admission inquiry and general phone call/WhatsApp: +91 82350 45749. Emergency Hotline: +91 82350 45749. Email support: info@urovita.in. Website: www.urovita.in. The hospital operates 24x7 for emergencies and critical care.",
     keywords: [
       "address", "location", "sakchi", "jamshedpur", "jharkhand", "dhatkidih", "where", "phone", "whatsapp",
       "number", "email", "contact", "timings", "hours", "map", "emergency number", "phone number", "hospital location"
@@ -157,7 +150,7 @@ export function getKnowledgeBase(): KnowledgeChunk[] {
     id: "insurance-partners",
     topic: "trust",
     title: "Cashless Insurance Partners & TPA List",
-    content: "Urovita Hospital provides cashless treatment facilities with major insurance providers and TPAs, including: Star Health Insurance, HDFC ERGO General, ICICI Lombard Health, NHA Ayushman Bharat, SBI General Insurance, Bajaj Allianz TPA, Religare Health (Care), and Max Bupa (Niva Bupa). For pre-authorizations, please visit the Cashless Helpdesk or contact +91 98765 43210 at least 24 hours prior.",
+    content: "Urovita Hospital provides cashless treatment facilities with major insurance providers and TPAs, including: Star Health Insurance, HDFC ERGO General, ICICI Lombard Health, NHA Ayushman Bharat, SBI General Insurance, Bajaj Allianz TPA, Religare Health (Care), and Max Bupa (Niva Bupa). For pre-authorizations, please visit the Cashless Helpdesk or contact +91 82350 45749 at least 24 hours prior.",
     keywords: [
       "insurance", "tpa", "cashless", "claim", "star health", "hdfc", "icici", "ayushman", "bharat", "religare",
       "sbi", "bajaj", "niva bupa", "max bupa", "tpa desk", "pre-auth", "cashless treatment"

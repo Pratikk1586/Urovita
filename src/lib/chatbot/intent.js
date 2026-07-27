@@ -13,7 +13,7 @@ const BOOKING_KEYWORDS = [
   'इलाज के लिए मिलना'
 ];
 
-export function isBookingIntent(message: string): boolean {
+export function isBookingIntent(message) {
   const normalized = message.toLowerCase().trim();
   
   // Direct check for keyword matches

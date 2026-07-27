@@ -11,9 +11,9 @@ export default defineConfig({
         server.middlewares.use(async (req, res, next) => {
           if (req.url === '/api/chat' && req.method === 'POST') {
             try {
-              // Dynamically compile and load the source TS modules in dev mode
-              const { retrieveRelevantKnowledge } = await server.ssrLoadModule('/src/lib/chatbot/retrieve.ts');
-              const { generateAnswer } = await server.ssrLoadModule('/src/lib/chatbot/answer.ts');
+              // Dynamically load the source JS modules in dev mode
+              const { retrieveRelevantKnowledge } = await server.ssrLoadModule('/src/lib/chatbot/retrieve.js');
+              const { generateAnswer } = await server.ssrLoadModule('/src/lib/chatbot/answer.js');
               const { chatMessageSchema } = await server.ssrLoadModule('/src/lib/validation.js');
 
               let bodyStr = '';
@@ -36,7 +36,7 @@ export default defineConfig({
                   const { message, language, history } = parsed.data;
                   const retrieval = await retrieveRelevantKnowledge(message);
 
-                  const HOSPITAL_PHONE = "+91 98765 43210";
+                  const HOSPITAL_PHONE = "+91 82350 45749";
                   const FALLBACK_MESSAGES = {
                     en: `I'm not able to answer that from Urovita's website information. For anything beyond this, please call us at ${HOSPITAL_PHONE} or message us on WhatsApp, and our team will help you directly.`,
                     hi: `मैं यह जानकारी Urovita की वेबसाइट के डेटा से नहीं दे पा रहा हूं। इसके लिए कृपया ${HOSPITAL_PHONE} पर कॉल करें या हमें WhatsApp पर मैसेज करें, हमारी टीम आपकी सीधे मदद करेगी।`
@@ -67,7 +67,7 @@ export default defineConfig({
                 } catch (err) {
                   console.error("Vite dev API middleware processing error:", err);
                   const language = bodyStr.includes('"language":"hi"') ? 'hi' : 'en';
-                  const HOSPITAL_PHONE = "+91 98765 43210";
+                  const HOSPITAL_PHONE = "+91 82350 45749";
                   const fallback = {
                     en: `I'm not able to answer that from Urovita's website information. For anything beyond this, please call us at ${HOSPITAL_PHONE} or message us on WhatsApp, and our team will help you directly.`,
                     hi: `मैं यह जानकारी Urovita की वेबसाइट के डेटा से नहीं दे पा रहा हूं। इसके लिए कृपया ${HOSPITAL_PHONE} पर कॉल करें या हमें WhatsApp पर मैसेज करें, हमारी टीम आपकी सीधे मदद करेगी।`

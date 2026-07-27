@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Globe, Send, CheckCircle2, User, Landmark } from 'lucide-react';
-import { SectionEyebrow, Card, Button } from '../components/SharedUI';
+import { useState } from 'react';
+import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react';
+import { SectionEyebrow } from '../components/SharedUI';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -114,9 +114,9 @@ export default function Contact() {
                   <div>
                     <h3 className="font-bold text-sm text-brand-navy mb-1">Phone Call / WhatsApp</h3>
                     <p className="text-xs sm:text-sm text-brand-textBody leading-relaxed font-semibold">
-                      Admission Inquiry: <a href="tel:+919876543210" className="text-brand-blue hover:underline">+91 98765 43210</a>
+                      Admission Inquiry: <a href="tel:+918235045749" className="text-brand-blue hover:underline">+91 82350 45749</a>
                       <br />
-                      Emergency Hotline: <a href="tel:+919876543210" className="text-brand-blue hover:underline">+91 98765 43210</a>
+                      Emergency Hotline: <a href="tel:+918235045749" className="text-brand-blue hover:underline">+91 82350 45749</a>
                     </p>
                   </div>
                 </div>

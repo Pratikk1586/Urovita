@@ -1,5 +1,4 @@
-import React from 'react';
-import { Shield, Zap, Activity, Heart, Clock, Award, Coffee, Eye, Star } from 'lucide-react';
+import { Shield, Zap, Activity, Clock, Coffee, Eye, Star } from 'lucide-react';
 import { SectionEyebrow, Card, IconBadge, Button } from '../components/SharedUI';
 
 export default function Facilities({ onBookAppointment }) {
@@ -96,11 +95,11 @@ export default function Facilities({ onBookAppointment }) {
                   Request Booking
                 </Button>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918235045749"
                   className="inline-flex items-center gap-2 border-2 border-white/20 hover:border-white text-white hover:bg-white/10 px-8 py-3.5 rounded-full font-bold text-sm transition-all duration-300"
                 >
                   <Clock className="w-4 h-4 text-red-400" />
-                  Emergency: +91 98765 43210
+                  Emergency: +91 82350 45749
                 </a>
               </div>
             </div>
